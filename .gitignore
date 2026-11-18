@@ -1,0 +1,20 @@
+# 用户指定：TTFT 基准脚本目录不同步（含 API 实测数据与决策日志）
+ttft-speed/
+
+# 嵌套 git 克隆（可随时 git clone 恢复，见 .pi/AGENTS.md 的 repos/ 约定）
+repos/
+
+# 早期部分下载，与 11-768-slides/ 重复
+slides/
+
+# 下载测试残留
+100MB
+idx.ts
+
+# 杂项
+*.log
+.DS_Store
+Thumbs.db
+
+# pi 本地会话产物
+.pi/sessions/
