@@ -29,6 +29,7 @@
 | **提示工程 / 结构化输出** | 🔶 | Lilian Weng prompt-engineering + Labonne 第 9 章（深度需 OpenAI Cookbook 在线补充） |
 | 数据工程细节（清洗/去重/配比） | 🔶 | CS336 assignment4 涉及，专项需自行读 FineWeb 等技术报告 |
 | **多模态 / VLM（训练与 grounding）** | ❌ | 无本地资料；推荐 HF LLM Course vision 章节 / Stanford CS231N（B站合集有中配） |
+| **工业技术报告精读 + 可判定性验证** | ✅ | `m4-study/`（MiniMax-M4 报告逐章拆解 + 7 条预注册预测的零成本验证） |
 
 ## 结论
 
@@ -46,6 +47,7 @@ D:\git\myproject\llm\
 ├── cs2680-slides\              系统：LLM serving/GPU
 ├── 11-768-slides\              Agent 全线：CMU（16/17/19 待官方发布）
 ├── cs146s-slides\              软件工程实践
+├── m4-study\                  实操：精读一篇工业技术报告并用算术判定它
 └── resources\
     ├── 01-从零手搓\            Raschka + Annotated Transformer
     ├── 02-Evals评测\           Hamel Husain
@@ -62,3 +64,4 @@ D:\git\myproject\llm\
 4. **做 Agent**：11-768 lecture1–7 + HF Agents Course → 11-768 lecture13–20
 5. **落地**：Labonne 量化/RAG 章节 + self-llm 中文实操 → CS146S → Hamel Evals
 6. **补缺口**：HF LLM Course vision 章节 / CS231N（多模态）
+7. **做一次判定**：`m4-study/` —— 读一份真实工业技术报告，**先算交叉点再看倍数**，10 分钟筛掉一半噱头

@@ -1,0 +1,22 @@
+========================================================================
+E5.1  pure-noise 100-step displacement of the orthogonalised update
+========================================================================
+      mu   mean ||displacement|| / sqrt(T)    ratio vs mu=0.95
+    0.95                           29.3525              1.0008
+    0.90                           21.2406              0.7242
+    0.80                           15.1067              0.5151
+    0.50                            9.7074              0.3310
+
+  report: '0.95 -> 0.80 predicts a 100-step pure-noise displacement ratio of 0.466x,
+           closely matching the 0.464x ratio measured across all 64 router layers'
+  this simulation: 0.515x   -> MATCH (<0.05 off)
+
+========================================================================
+E5.2  why: effective memory length of the update
+========================================================================
+  mu=0.95  linear weight on g_t = 0.098   Var share of g_t = 0.051   implied effective memory = 19.5 steps
+  mu=0.90  linear weight on g_t = 0.190   Var share of g_t = 0.105   implied effective memory = 9.5 steps
+  mu=0.80  linear weight on g_t = 0.360   Var share of g_t = 0.220   implied effective memory = 4.6 steps
+  mu=0.50  linear weight on g_t = 0.750   Var share of g_t = 0.600   implied effective memory = 1.7 steps
+  -> at mu=0.80 the current gradient already dominates the variance; going to 0.50
+     adds little, which is exactly the report's 'no additional gain' observation.

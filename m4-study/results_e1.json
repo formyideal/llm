@@ -1,0 +1,6 @@
+{
+  "decode_crossover_flops": 2065.6165737504184,
+  "decode_crossover_bytes": 2186.7147071104987,
+  "prefill_crossover": 4162.34450422914,
+  "prefill_crossover_nocompress": 4371.271879005043
+}

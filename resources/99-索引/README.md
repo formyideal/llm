@@ -71,3 +71,17 @@
 | UMD-CMSC848N_W8L2 | Optimizing Coding Agent Harnesses |
 
 在线视频：Berkeley CS294/194-196 Agentic AI MOOC F25（Dawn Song）—— Oriol Vinyals《Multi-Agent Systems in Era of LLMs》58min 专场，YouTube 公开（agenticai-learning.org/f25）；Stanford CS224G Week4 orchestration（web.stanford.edu/class/cs224g）。
+
+## 八、工业技术报告精读（实操 · m4-study/）
+
+主线课程给方法，这里给一次实操：精读 MiniMax-M4 技术报告，并用**零 GPU 成本**的算术/CPU 实验判定它。
+
+| 文件 | 内容 |
+|---|---|
+| `m4-study/README.md` | 入口：核心结论速查表、三档判定（可算 / 需真机 / 判不了）、容易踩的坑 |
+| `m4-study/REPORT-NOTES.md` | 报告逐章拆解：MSA2 / 多模态 / MoE / Muon / QAT / 训练基础设施 / 推理栈 / 预训练与中训练 / MSynth + 28 专家 RL + MOPD + Forge / 评测 / 局限 |
+| `m4-study/PREDICTIONS.md` | 7 条**预注册**预测（写于实验之前，判据先定死） |
+| `m4-study/FINDINGS.md` | 记分卡（5 中 2 不中）+ 每条发现的推导 + 每个 blocked 项的最小可判定配置与租卡价 |
+| `m4-study/e1..e5*.py` | 5 个可重跑脚本（numpy only，无 CUDA）+ `results_e*.txt` 原始输出 |
+
+为什么值得看：它演示了一条可迁移的读法——**先算架构交叉点（与硬件无关），再看实现倍数（依赖真机）**，能在一支笔的范围内筛掉技术报告里的大部分噱头。

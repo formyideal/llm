@@ -1,0 +1,38 @@
+==============================================================================
+E4.1  attention-mass coverage vs number of relevant tokens  (noise=0)
+==============================================================================
+  L=16384, block=16, selected=2048 tokens (128 blocks)
+    M_true  contig cov  public oracle  scatter cov  scatter oracle  min(1,2048/M)
+        64       0.967          0.967        0.862           0.862          1.000
+       256       0.985          0.985        0.711           0.711          1.000
+       512       0.992          0.992        0.503           0.503          1.000
+      1024       0.996          0.996        0.408           0.408          1.000
+      2048       0.976          0.976        0.328           0.328          1.000
+      4096       0.613          0.613        0.106           0.106          0.500
+      8192       0.412          0.412        0.473           0.473          0.250
+
+==============================================================================
+E4.2  index-score noise sensitivity  (M=512 contig, M=4096 scatter)
+==============================================================================
+    noise    M=512 contig    M=4096 scatter
+      0.0           0.991             0.242
+      0.5           0.991             0.225
+      1.0           0.978             0.209
+      2.0           0.967             0.126
+      4.0           0.786             0.147
+      8.0           0.404             0.139
+
+==============================================================================
+E4.3  P6 re-operationalised: exponent-range gap of the first selected block
+      gap = max(selected logits) - max(logits inside first selected block)
+      online softmax is algebraically invariant to the reference; only overflow matters
+==============================================================================
+                  regime  mean gap  P(gap=0)  P(gap>4)  P(gap>11)
+  concentrated M=128  n=0.0      0.64      0.15      0.00       0.00
+  concentrated M=512  n=0.0      0.79      0.12      0.00       0.00
+  concentrated M=1024  n=0.0      0.98      0.03      0.00       0.00
+    spread M=4096  n=0.0      2.74      0.00      0.20       0.00
+    spread M=8192  n=0.0      3.93      0.00      0.45       0.00
+  concentrated M=512  n=1.0      1.11      0.07      0.00       0.00
+  concentrated M=512  n=2.0      1.22      0.15      0.00       0.00
+  fp16 exp safe range ~ 11 in units of natural log; fp32 ~ 80.

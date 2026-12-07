@@ -1,0 +1,53 @@
+==========================================================================
+E2.1  the law
+==========================================================================
+  weight bytes / expert        =    55.05 MB   (3 * 7168 * 5120 * 0.5)
+  FLOPs / token                =   220.20 M
+  activation bytes / token     =    23040      (FP4 in, FP4 fuse, BF16 out)
+  A_max  = FLOPs/act           =     9557 FLOP/byte
+  b_half = weights/act         =     2389 tokens/expert   <- prediction P3: [2100, 2700]
+
+  A(b)/A_max = b/(b_half+b)
+
+==========================================================================
+E2.2  what a real batch actually gives each expert
+==========================================================================
+    global MoE batch  tok/expert   A/A_max   A (FLOP/B)
+                 128         1.3      0.1%            5
+               1,024        10.7      0.4%           42
+               4,096        42.7      1.8%          168
+              16,384       170.7      6.7%          637
+              65,536       682.7     22.2%         2124
+             262,144      2730.7     53.3%         5097
+           1,000,000     10416.7     81.3%         7774
+  -> a 4K micro-batch puts 43 tokens on each expert: 1.8% of asymptotic intensity.
+     This is the entire reason attention and FFN have to be disaggregated.
+
+==========================================================================
+E2.3  EP width does NOT move the crossover (report Fig.12b claim)
+==========================================================================
+  EP8   per-rank expert weights =  2.642 GB  weight-read time =   660.6 us/layer   ( 330.3 @EP16)
+  EP16  per-rank expert weights =  1.321 GB  weight-read time =   330.3 us/layer   ( 165.2 @EP32)
+  EP32  per-rank expert weights =  0.661 GB  weight-read time =   165.2 us/layer   (  82.6 @EP64)
+  compute/weight crossover batch B* = 24*F/BW = 12,000 tokens  (w cancels)
+  -> wider EP halves stage time at constant tokens/expert; it does not raise the
+     useful per-expert token limit. Matches the report's Fig.12(b) reading.
+
+==========================================================================
+E2.4  where combine overtakes FFN   [ASSUMPTION: 0.4 TB/s per-rank interconnect]
+==========================================================================
+  EP8   B=  4,096  ffn=   660.6us  combine=    36.7us  <- ffn    
+  EP8   B= 16,384  ffn=   901.9us  combine=   146.8us  <- ffn    
+  EP8   B= 65,536  ffn=  3607.8us  combine=   587.2us  <- ffn    
+  EP16  B=  4,096  ffn=   330.3us  combine=    18.4us  <- ffn    
+  EP16  B= 16,384  ffn=   451.0us  combine=    73.4us  <- ffn    
+  EP16  B= 65,536  ffn=  1803.9us  combine=   293.6us  <- ffn    
+  EP32  B=  4,096  ffn=   165.2us  combine=     9.2us  <- ffn    
+  EP32  B= 16,384  ffn=   225.5us  combine=    36.7us  <- ffn    
+  EP32  B= 65,536  ffn=   901.9us  combine=   146.8us  <- ffn    
+  -> MISS: under this traffic model combine never wins. To make combine the bottleneck
+     at EP16/B=16K you need <= ~0.024 TB/s effective per-rank bandwidth, i.e. 20x
+     narrower than assumed. So the report's combine-crossover claim is NOT reproduced
+     by bandwidth accounting alone -> it must include dispatch + fan-out + tail latency,
+     or a much narrower effective link. See FINDINGS, judged as Î´ÃüÖÐ.
+     required per-rank BW for parity at EP16,B=16K: 0.065 TB/s

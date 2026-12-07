@@ -1,0 +1,23 @@
+==========================================================================
+E3.1  text tokens: 384 experts, top-4, domain-skewed affinity
+==========================================================================
+  skew=0.0, no balancing                         max/mean=19.18x   drop@1.25= 68.8%   empty experts=171
+  skew=0.5, no balancing                         max/mean=14.81x   drop@1.25= 70.7%   empty experts=190
+  skew=1.5, no balancing                         max/mean=13.24x   drop@1.25= 71.7%   empty experts=192
+
+  bias-only balancing, target load/expert = 83, 900 update steps
+    after   0 bias updates                       max/mean=18.65x   drop@1.25= 75.5%   empty experts=204
+    after  50 bias updates                       max/mean= 1.30x   drop@1.25=  0.0%   empty experts=  0
+    after 150 bias updates                       max/mean= 1.34x   drop@1.25=  0.0%   empty experts=  0
+    after 300 bias updates                       max/mean= 1.30x   drop@1.25=  0.0%   empty experts=  0
+    after 600 bias updates                       max/mean= 1.28x   drop@1.25=  0.0%   empty experts=  0
+    after 900 bias updates                       max/mean= 1.28x   drop@1.25=  0.0%   empty experts=  0
+  bias range after 900 steps: [-2.20, 2.79] in router-logit units
+
+==========================================================================
+E3.2  vision tokens: similarity-driven hotspots
+==========================================================================
+  token-choice (naive)                           max/mean=96.00x   drop@1.25= 98.7%   empty experts=380
+  block-wise expert-choice (M4)                  max/mean= 1.00x   drop@1.25=  0.0%   empty experts=  0
+  -> expert-choice max/mean = 1.000x by construction,
+     and no causal leakage because the block is a maximal contiguous visual span.
